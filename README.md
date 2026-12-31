@@ -1,3 +1,5 @@
+<p align="center"><img src="images/logo.svg" width="110" alt="SP8RPA logo"></p>
+
 # IC-705 Mods by SP8RPA
 
 [![Downloads](https://img.shields.io/github/downloads/SP8RPA/IC-705-Mods-by-SP8RPA-/total?label=downloads)](https://github.com/SP8RPA/IC-705-Mods-by-SP8RPA-/releases)
@@ -18,7 +20,7 @@ You choose them on the radio, next to the stock modes. No computer, no phone and
 <img src="images/dmr.webp" width="48%" alt="DMR on the IC-705"> <img src="images/cw.webp" width="48%" alt="CW decoder on the IC-705"><br>
 <img src="images/dmr-scope.webp" width="70%" alt="DMR caller shown on the IC-705 main screen">
 </p>
-<p align="center"><sub>Photos of the author's radio, straightened and cleaned up; private details are covered. / Zdjęcia radia autora, wyprostowane i oczyszczone; prywatne dane są zasłonięte.</sub></p>
+<p align="center"><sub>Screens redrawn from the author’s radio. Some data are examples. / Ekrany narysowane na wzór radia autora. Część danych jest przykładowa.</sub></p>
 
 > ## ⚠ WARNING / UWAGA
 > - Unofficial **beta**, only for the **European IC-705 with firmware 1.40 (E1.40)**. Tested on one radio.
