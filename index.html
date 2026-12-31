@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IC-705 Mods by SP8RPA</title>
-<meta name="description" content="APRS, FT8, M17, DMR and CW decoder on the Icom IC-705 itself. Modified firmware by SP8RPA.">
+<meta name="description" content="APRS, FT8, M17, DMR and a CW decoder built into the Icom IC-705. No computer needed. Modified firmware by SP8RPA (E1.40, beta).">
+<meta property="og:title" content="IC-705 Mods by SP8RPA"><meta property="og:description" content="APRS, FT8, M17, DMR and a CW decoder built into the Icom IC-705. No computer needed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5b'/%3E%3Cpath d='M4 17h5l3-9 5 17 4-12 2 4h5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#f4f5f3;--card:#fff;--ink:#1b2321;--dim:#5a6663;--line:#d6dcd8;--acc:#0b6b5b;--warn:#8a3b00;--warnbg:#fff1e2}
 @media(prefers-color-scheme:dark){:root{--bg:#121716;--card:#1b2220;--ink:#e6ecea;--dim:#9daba7;--line:#303a37;--acc:#4fc3ab;--warn:#ffb77d;--warnbg:#33220f}}
@@ -22,14 +24,25 @@ button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 label.ok{display:flex;gap:10px;align-items:start;margin:4px 0 14px}label.ok input{width:20px;height:20px;margin-top:3px;flex:none}
 #status{margin-top:14px;font-weight:600;min-height:1.5em}#status.bad{color:var(--warn)}
+dl{margin:0}dl div{padding:11px 0;border-top:1px solid var(--line)}dl div:last-child{padding-bottom:0}dt b{font-size:18px}dd{margin:2px 0 0}.k{color:var(--dim);font-size:15px;margin-left:6px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}details p{margin:6px 0 0}
 a{color:var(--acc)}footer{margin-top:22px;color:var(--dim);font-size:15px}
 [lang=pl]:not(html){display:none}html[lang=pl] [lang=pl]{display:revert}html[lang=pl] [lang=en]{display:none}
 </style>
 </head>
 <body><main>
 <header><div><h1>IC-705 Mods by SP8RPA</h1>
-<p class="sub"><span lang="en">APRS, FT8, M17, DMR and CW decoding directly on the radio.</span><span lang="pl">APRS, FT8, M17, DMR i dekoder CW bezpośrednio w radiu.</span></p></div>
+<p class="sub"><span lang="en">APRS, FT8, M17, DMR and a CW decoder built into the radio. No computer, no phone, no extra box.</span><span lang="pl">APRS, FT8, M17, DMR i dekoder CW w samym radiu. Bez komputera, telefonu i dodatkowych pudełek.</span></p></div>
 <button class="lang" id="lang" type="button">Polski</button></header>
+
+<section><h2><span lang="en">Five new modes in your IC-705</span><span lang="pl">Pięć nowych trybów w Twoim IC-705</span></h2>
+<p><span lang="en">Digital modes usually mean carrying a laptop. Here they run in the radio itself: open <b>MODE → MORE</b> and pick one. Icom’s own firmware stays, with its normal modes, menus and D-STAR.</span><span lang="pl">Emisje cyfrowe zwykle oznaczają noszenie laptopa. Tutaj działają w samym radiu: otwórz <b>MODE → MORE</b> i wybierz tryb. Fabryczne oprogramowanie Icoma zostaje, razem ze zwykłymi trybami, menu i D-STAR.</span></p>
+<dl><div><dt><b>APRS</b> <span class="k"><span lang="en">receive and transmit</span><span lang="pl">odbiór i nadawanie</span></span></dt><dd><span lang="en">Station list with positions and weather, chat-style messages, and a beacon from the radio’s GPS, manual or periodic.</span><span lang="pl">Lista stacji z pozycjami i pogodą, wiadomości jak na czacie oraz beacon z GPS radia, ręczny albo okresowy.</span></dd></div>
+<div><dt><b>FT8</b> <span class="k"><span lang="en">receive and transmit</span><span lang="pl">odbiór i nadawanie</span></span></dt><dd><span lang="en">Tap a station to answer or call CQ. The radio leads the contact and writes it to an ADIF log on the SD card. The clock must be accurate.</span><span lang="pl">Dotknij stacji, żeby odpowiedzieć, albo wołaj CQ. Radio prowadzi łączność i zapisuje ją w dzienniku ADIF na karcie SD. Zegar musi być dokładny.</span></dd></div>
+<div><dt><b>M17</b> <span class="k"><span lang="en">receive and transmit</span><span lang="pl">odbiór i nadawanie</span></span></dt><dd><span lang="en">Open digital voice (Codec 2) with the radio’s own microphone and speaker. Calls are shown on the main screen, as in D-STAR.</span><span lang="pl">Otwarty głos cyfrowy (Codec 2) z mikrofonem i głośnikiem radia. Znaki widać na ekranie głównym, jak w D-STAR.</span></dd></div>
+<div><dt><b>DMR</b> <span class="k"><span lang="en">receive and transmit</span><span lang="pl">odbiór i nadawanie</span></span></dt><dd><span lang="en">Voice through an MMDVM duplex hotspot: TS1/TS2, talkgroups, private calls, favourites. Default talkgroup 91.</span><span lang="pl">Głos przez hotspot MMDVM w duplexie: TS1/TS2, grupy, wywołania prywatne, ulubione. Domyślna grupa 91.</span></dd></div>
+<div><dt><b>CW</b> <span class="k"><span lang="en">decoder</span><span lang="pl">dekoder</span></span></dt><dd><span lang="en">A neural network turns Morse into text on the radio’s screen. The keyer memories M1–M8 are at hand and can insert the other station’s call.</span><span lang="pl">Sieć neuronowa zamienia telegrafię na tekst na ekranie radia. Pamięci klucza M1–M8 są pod ręką i potrafią wstawić znak korespondenta.</span></dd></div>
+</dl></section>
 
 <section class="warn"><h2><span lang="en">Read this first</span><span lang="pl">Najpierw przeczytaj</span></h2>
 <ul>
@@ -37,6 +50,8 @@ a{color:var(--acc)}footer{margin-top:22px;color:var(--dim);font-size:15px}
 <li><span lang="en">It changes the firmware and may damage your radio. The author accepts no responsibility.</span><span lang="pl">Zmienia oprogramowanie i może uszkodzić radio. Autor nie ponosi odpowiedzialności.</span></li>
 <li><span lang="en">It can transmit. You need an amateur licence. Test into a dummy load first, at the lowest power.</span><span lang="pl">Potrafi nadawać. Potrzebna jest licencja krótkofalarska. Pierwsze próby rób na sztucznym obciążeniu, z najmniejszą mocą.</span></li>
 </ul></section>
+
+<section><h2><span lang="en">What you need</span><span lang="pl">Czego potrzebujesz</span></h2><ul><li><span lang="en">A <b>European</b> IC-705 with firmware <b>1.40</b>. Other regional versions will not work.</span><span lang="pl"><b>Europejskie</b> IC-705 z firmware <b>1.40</b>. Inne wersje nie zadziałają.</span></li><li><span lang="en">Icom’s original <b>705E140</b> file, from Icom’s website.</span><span lang="pl">Oryginalny plik Icoma <b>705E140</b> ze strony Icoma.</span></li><li><span lang="en">A microSD card, a charged battery and a power supply.</span><span lang="pl">Karta microSD, naładowana bateria i zasilacz.</span></li></ul></section>
 
 <section><h2><span lang="en">Make your package</span><span lang="pl">Zrób swoją paczkę</span></h2>
 <p><span lang="en">Choose Icom's original firmware file <b>705E140</b> (.zip or .dat, from Icom's website). The file stays on your computer; nothing is uploaded.</span><span lang="pl">Wskaż oryginalny plik Icoma <b>705E140</b> (.zip albo .dat, ze strony Icoma). Plik zostaje na Twoim komputerze, nic nie jest wysyłane.</span></p>
@@ -55,6 +70,13 @@ a{color:var(--acc)}footer{margin-top:22px;color:var(--dim);font-size:15px}
 </ol>
 <p style="margin-top:12px"><span lang="en"><b>Back to stock:</b> STEP1.dat, then the original 705E140.dat. This order has not been confirmed on a radio yet.</span><span lang="pl"><b>Powrót do fabrycznego:</b> STEP1.dat, potem oryginalny 705E140.dat. Tej kolejności nie potwierdzono jeszcze na radiu.</span></p>
 <p><span lang="en"><b>DMR:</b> enter your own DMR ID in the radio first; without it the module does not transmit. Non-commercial use only. The AMBE+2 voice codec may be patented in your country, for example in the USA.</span><span lang="pl"><b>DMR:</b> najpierw wpisz w radiu własny DMR ID; bez niego moduł nie nadaje. Tylko użytek niekomercyjny. Kodek głosu AMBE+2 może być chroniony patentem w Twoim kraju, na przykład w USA.</span></p></section>
+
+<section><h2><span lang="en">Questions</span><span lang="pl">Pytania</span></h2><details><summary><span lang="en">Why must I supply Icom’s file?</span><span lang="pl">Dlaczego muszę podać plik Icoma?</span></summary><p><span lang="en">It is Icom’s software and we may not share it. This page adds our changes to your own copy, in your browser.</span><span lang="pl">To oprogramowanie Icoma i nie wolno nam go rozdawać. Strona dokłada nasze zmiany do Twojego pliku, w Twojej przeglądarce.</span></p></details>
+<details><summary><span lang="en">Do the stock functions still work?</span><span lang="pl">Czy fabryczne funkcje dalej działają?</span></summary><p><span lang="en">They are meant to work as before. Please report anything that does not.</span><span lang="pl">Mają działać jak dotąd. Jeśli coś nie działa, zgłoś to.</span></p></details>
+<details><summary><span lang="en">Why two update files?</span><span lang="pl">Dlaczego dwa pliki aktualizacji?</span></summary><p><span lang="en">The radio replaces its audio program only when the version number changes. STEP1 changes the number, STEP2 installs the right program.</span><span lang="pl">Radio wymienia program dźwięku tylko przy zmianie numeru wersji. STEP1 zmienia numer, a STEP2 wgrywa właściwy program.</span></p></details>
+<details><summary><span lang="en">DMR does not transmit. Why?</span><span lang="pl">DMR nie nadaje. Dlaczego?</span></summary><p><span lang="en">Enter your own DMR ID in the DMR menu. <code>NO HOTSPOT</code> means the hotspot did not answer: check frequency, colour code and duplex mode.</span><span lang="pl">Wpisz własny DMR ID w menu DMR. <code>NO HOTSPOT</code> znaczy, że hotspot nie odpowiedział: sprawdź częstotliwość, color code i tryb duplex.</span></p></details>
+<details><summary><span lang="en">Can two new modes run at once?</span><span lang="pl">Czy dwa nowe tryby mogą działać naraz?</span></summary><p><span lang="en">No. One module is loaded from the card at a time.</span><span lang="pl">Nie. Z karty wczytany jest zawsze jeden moduł.</span></p></details>
+</section>
 
 <section><h2><span lang="en">Support</span><span lang="pl">Wsparcie</span></h2>
 <p><a class="btn" href="https://ko-fi.com/sp8rpa">☕ Ko-fi</a></p>
