@@ -13,6 +13,13 @@ You choose them on the radio, next to the stock modes. No computer, no phone and
 
 [🇬🇧 English](#english) · [🇵🇱 Po polsku](#po-polsku) · [Installation / Instalacja](INSTALL.md) · [☕ Ko-fi](https://ko-fi.com/sp8rpa)
 
+<p align="center">
+<img src="images/ft8.webp" width="48%" alt="FT8 on the IC-705"> <img src="images/aprs.webp" width="48%" alt="APRS on the IC-705"><br>
+<img src="images/dmr.webp" width="48%" alt="DMR on the IC-705"> <img src="images/cw.webp" width="48%" alt="CW decoder on the IC-705"><br>
+<img src="images/dmr-scope.webp" width="70%" alt="DMR caller shown on the IC-705 main screen">
+</p>
+<p align="center"><sub>Photos of the author's radio, straightened and cleaned up; private details are covered. / Zdjęcia radia autora, wyprostowane i oczyszczone; prywatne dane są zasłonięte.</sub></p>
+
 > ## ⚠ WARNING / UWAGA
 > - Unofficial **beta**, only for the **European IC-705 with firmware 1.40 (E1.40)**. Tested on one radio.
 > - It changes the firmware and **may damage your radio**. You do it at your own risk; the author accepts no responsibility.
