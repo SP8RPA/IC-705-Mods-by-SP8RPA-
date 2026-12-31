@@ -268,7 +268,7 @@ def build(dat):
     if dat[0x23:0x24] != b"6":
         sys.exit("error: unexpected audio-processor version")
     load = lambda n: json.loads((ROOT / "firmware" / n).read_text())
-    step1 = with_main(dat[:0x23] + b"7" + dat[0x24:], load("step1-patch.json"))      # temporary version 3.07
+    step1 = with_main(dat[:0x23] + b"7" + dat[0x24:], load("step1-patch.json"))
     step1 = with_dsp(step1, [(0x40002, 0x37), (0x4B430, 0x3A)], repack=False)
     step2 = with_dsp(with_main(dat, load("main-patch.json")), load("dsp-patch.json")["bytes"])
     return step1, step2

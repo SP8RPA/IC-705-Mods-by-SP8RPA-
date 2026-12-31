@@ -2,10 +2,8 @@
 
 **Two update files, always in this order: STEP1, then STEP2.** / ***Dwa pliki, zawsze po kolei: STEP1, potem STEP2.***
 
-Why two: the radio rewrites its audio-processor program only when the version number differs. Step 1 sets
-a temporary number, step 2 installs the right program.
-*Dlaczego dwa: radio zapisuje program procesora dźwięku tylko wtedy, gdy zmienia się numer wersji. Krok 1 wpisuje
-numer tymczasowy, krok 2 wgrywa właściwy program.*
+After STEP1 alone the radio has no audio, so do both in one go.
+*Po samym STEP1 radio nie ma dźwięku, dlatego zrób oba kroki od razu.*
 
 ## Before you start / Zanim zaczniesz
 
@@ -28,10 +26,8 @@ If the error stays after step 2, repeat both steps. / *Jeśli błąd zostaje po 
 
 ## Back to stock / Powrót do fabrycznego
 
-Install **STEP1.dat, then the original 705E140.dat**. The original file alone would leave the changed
-audio-processor program in the radio, because its version number is the same.
-*Wgraj **STEP1.dat, a potem oryginalny 705E140.dat**. Sam oryginalny plik zostawiłby w radiu zmieniony program
-procesora dźwięku, bo ma ten sam numer wersji.*
+Install **STEP1.dat, then the original 705E140.dat**. The original file alone is not enough.
+*Wgraj **STEP1.dat, a potem oryginalny 705E140.dat**. Sam oryginalny plik nie wystarczy.*
 
-This way back follows from the version rule; it has not been separately confirmed on a radio yet.
-*Ta droga powrotu wynika z zasady numeru wersji; nie była jeszcze osobno potwierdzona na radiu.*
+This order has not been separately confirmed on a radio yet.
+*Ta kolejność nie była jeszcze osobno potwierdzona na radiu.*

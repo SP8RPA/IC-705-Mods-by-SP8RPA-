@@ -4,88 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IC-705 Mods by SP8RPA</title>
-<meta name="description" content="APRS, FT8, M17, DMR and a CW decoder built into the Icom IC-705. No computer needed. Modified firmware by SP8RPA (E1.40, beta).">
-<meta property="og:image" content="https://sp8rpa.github.io/IC-705-Mods-by-SP8RPA-/images/ft8.webp"><meta property="og:title" content="IC-705 Mods by SP8RPA"><meta property="og:description" content="APRS, FT8, M17, DMR and a CW decoder built into the Icom IC-705. No computer needed.">
+<meta name="description" content="FT8, APRS, M17, DMR and a CW decoder built into the Icom IC-705. No computer needed. Modified firmware by SP8RPA (E1.40, beta).">
+<meta property="og:title" content="IC-705 Mods by SP8RPA"><meta property="og:description" content="FT8, APRS, M17, DMR and a CW decoder built into the Icom IC-705. No computer needed."><meta property="og:image" content="https://sp8rpa.github.io/IC-705-Mods-by-SP8RPA-/images/ft8.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5b'/%3E%3Cpath d='M4 17h5l3-9 5 17 4-12 2 4h5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f4f5f3;--card:#fff;--ink:#1b2321;--dim:#5a6663;--line:#d6dcd8;--acc:#0b6b5b;--warn:#8a3b00;--warnbg:#fff1e2}
-@media(prefers-color-scheme:dark){:root{--bg:#121716;--card:#1b2220;--ink:#e6ecea;--dim:#9daba7;--line:#303a37;--acc:#4fc3ab;--warn:#ffb77d;--warnbg:#33220f}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
-header{display:flex;justify-content:space-between;align-items:start;gap:16px}
-h1{font-size:30px;line-height:1.15;margin:0}h2{font-size:20px;margin:0 0 8px}p{margin:0 0 10px}
-.sub{color:var(--dim);margin-top:6px}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:16px}
-.warn{background:var(--warnbg);border-color:var(--warn)}.warn h2{color:var(--warn)}
-ol,ul{margin:0;padding-left:22px}li{margin:5px 0}
-button,.btn{font:600 17px system-ui,sans-serif;border-radius:9px;border:1px solid var(--acc);padding:11px 18px;cursor:pointer;background:var(--acc);color:var(--card);text-decoration:none;display:inline-block}
-button.lang{background:none;color:var(--acc);padding:6px 12px;font-size:15px}
-button:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-label.ok{display:flex;gap:10px;align-items:start;margin:4px 0 14px}label.ok input{width:20px;height:20px;margin-top:3px;flex:none}
-#status{margin-top:14px;font-weight:600;min-height:1.5em}#status.bad{color:var(--warn)}
-dl{margin:0}dl div{padding:11px 0;border-top:1px solid var(--line)}dl div:last-child{padding-bottom:0}dt b{font-size:18px}dd{margin:2px 0 0}.k{color:var(--dim);font-size:15px;margin-left:6px}
-.jump{margin:16px 0 0}
-.shots{margin-top:10px;display:grid;gap:10px}.shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #000;box-shadow:0 0 0 4px #1a1d1e,0 6px 18px rgba(0,0,0,.28);margin:4px 0}.note{margin:14px 0 0}
-details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}details p{margin:6px 0 0}
-a{color:var(--acc)}footer{margin-top:22px;color:var(--dim);font-size:15px}
+:root{--bg:#0b111b;--panel:#121b2a;--panel2:#182438;--ink:#eef3fb;--dim:#9dacc4;--line:#26344c;--amber:#ffb84a;--amberink:#231500;--blue:#63a4ff;--warn:#ff8f6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}a{color:var(--blue)}p{margin:0 0 12px}h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.015em}
+.top{position:sticky;top:0;z-index:5;background:rgba(11,17,27,.93);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;min-height:60px}.brand{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}.brand i{font-style:normal;color:var(--amber)}
+nav{display:flex;gap:20px;margin-right:auto}nav a{color:var(--dim);text-decoration:none;font-size:16px}nav a:hover{color:var(--ink)}
+button,.btn{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;border-radius:10px;border:1px solid transparent;padding:14px 20px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.go{background:var(--amber);color:var(--amberink)}.go:disabled{background:#4a4436;color:#a89c84;cursor:not-allowed}.ghost{background:none;color:var(--ink);border-color:#3a4b69}.ghost:hover{border-color:var(--amber)}
+#lang{padding:8px 13px;font-size:15px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:44px;padding-top:52px;padding-bottom:64px;align-items:start}
+h1{font-size:clamp(33px,4.6vw,52px);font-weight:800}.lead{font-size:19px;color:var(--dim);margin:16px 0 18px}
+.ver{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;margin-bottom:22px}.ver b{color:var(--amber)}
+.make{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.make h2{font-size:21px;margin-bottom:8px}.make>p{color:var(--dim);font-size:16px}
+.risk{border-left:3px solid var(--warn);padding:2px 0 2px 14px;margin:0 0 16px;font-size:16px}.risk b{color:var(--warn)}
+.ok{display:flex;gap:11px;align-items:start;margin:0 0 16px;font-size:16px;cursor:pointer}.ok input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--amber)}
+.drop{border:2px dashed #3a4b69;border-radius:12px;padding:20px;text-align:center}.drop.over{border-color:var(--amber);background:var(--panel2)}.drop small{display:block;margin-top:10px;color:var(--dim);font-size:15px}
+#status{margin-top:14px;font-weight:600;min-height:1.6em;color:var(--amber)}#status.bad{color:var(--warn)}
+.screen{background:#05080d;border:1px solid #2c3b55;border-radius:20px;padding:14px;box-shadow:0 26px 60px rgba(0,0,0,.5)}.screen img{display:block;width:100%;height:auto;border-radius:8px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 16px}.tabs button{background:none;color:var(--dim);border:0;padding:0;font-size:15px;border-radius:8px}.tabs img{display:block;width:100%;height:auto;border-radius:7px;margin-bottom:7px;opacity:.6;outline:2px solid transparent;outline-offset:2px}.tabs button:hover img{opacity:.9}.tabs button[aria-selected=true]{color:var(--ink)}.tabs button[aria-selected=true] img{opacity:1;outline-color:var(--amber)}
+#cap{min-height:3.2em;margin:0;font-size:18px}.view{align-self:center}.note{color:var(--dim);font-size:15px;margin:4px 0 0}
+.sec{border-top:1px solid var(--line);padding:56px 0}.sec h2{font-size:clamp(26px,3.2vw,35px);margin-bottom:10px}.sec .intro{color:var(--dim);max-width:62ch;margin-bottom:26px}
+.modes{margin:0}.modes div{display:grid;grid-template-columns:190px 1fr;gap:8px 28px;padding:18px 0;border-top:1px solid var(--line)}.modes dt{font-size:25px;font-weight:800;line-height:1.2}.modes dt small{display:block;font-size:14px;font-weight:600;color:var(--amber);margin-top:4px}.modes dd{margin:0;max-width:66ch}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 26px 58px}.steps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;background:var(--panel2);border:1px solid #3a4b69;color:var(--amber);font-weight:800;display:grid;place-items:center}.steps li:not(:last-child):after{content:"";position:absolute;left:19px;top:42px;bottom:6px;width:1px;background:var(--line)}.steps h3{font-size:20px;margin-bottom:5px;padding-top:5px}.steps p{margin:0;color:#c9d4e6}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.side h3{font-size:19px;margin-bottom:10px}.side ul{margin:0 0 22px;padding-left:20px}.side li{margin:6px 0}
+pre{margin:0;font:15px/1.6 ui-monospace,Consolas,Menlo,monospace;color:#d6e2f5;overflow-x:auto}code{font-size:.94em;background:var(--panel2);padding:1px 6px;border-radius:5px}
+details{border-top:1px solid var(--line);padding:15px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:18px}details p{margin:9px 0 0;color:#c9d4e6;max-width:70ch}
+.support{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}footer{border-top:1px solid var(--line);color:var(--dim);font-size:15px;padding:24px 0 40px}
 [lang=pl]:not(html){display:none}html[lang=pl] [lang=pl]{display:revert}html[lang=pl] [lang=en]{display:none}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:34px}.hero{padding-top:32px;padding-bottom:44px}nav{display:none}.top .wrap{justify-content:space-between}}
+@media(max-width:560px){.modes div{grid-template-columns:1fr}.wrap{padding:0 16px}.make{padding:18px}.tabs{gap:6px}.tabs button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body><main>
-<header><div><h1>IC-705 Mods by SP8RPA</h1>
-<p class="sub"><span lang="en">APRS, FT8, M17, DMR and a CW decoder built into the radio. No computer, no phone, no extra box.</span><span lang="pl">APRS, FT8, M17, DMR i dekoder CW w samym radiu. Bez komputera, telefonu i dodatkowych pudełek.</span></p></div>
-<button class="lang" id="lang" type="button">Polski</button></header>
-<p class="jump"><a class="btn" href="#package"><span lang="en">Make your package</span><span lang="pl">Zrób swoją paczkę</span></a></p>
-
-<section><h2><span lang="en">Five new modes in your IC-705</span><span lang="pl">Pięć nowych trybów w Twoim IC-705</span></h2>
-<p><span lang="en">Digital modes usually mean carrying a laptop. Here they run in the radio itself: open <b>MODE → MORE</b> and pick one. Icom’s own firmware stays, with its normal modes, menus and D-STAR.</span><span lang="pl">Emisje cyfrowe zwykle oznaczają noszenie laptopa. Tutaj działają w samym radiu: otwórz <b>MODE → MORE</b> i wybierz tryb. Fabryczne oprogramowanie Icoma zostaje, razem ze zwykłymi trybami, menu i D-STAR.</span></p>
-<dl><div><dt><b>APRS</b> <span class="k"><span lang="en">receive and transmit</span><span lang="pl">odbiór i nadawanie</span></span></dt><dd><span lang="en">Station list with positions and weather, chat-style messages, and a beacon from the radio’s GPS, manual or periodic.</span><span lang="pl">Lista stacji z pozycjami i pogodą, wiadomości jak na czacie oraz beacon z GPS radia, ręczny albo okresowy.</span></dd><dd class="shots"><img src="images/aprs.webp" width="960" height="544" loading="lazy" alt="APRS on the IC-705: received station with direction, distance and message"></dd></div>
-<div><dt><b>FT8</b> <span class="k"><span lang="en">receive and transmit</span><span lang="pl">odbiór i nadawanie</span></span></dt><dd><span lang="en">Tap a station to answer or call CQ. The radio leads the contact and writes it to an ADIF log on the SD card. The clock must be accurate.</span><span lang="pl">Dotknij stacji, żeby odpowiedzieć, albo wołaj CQ. Radio prowadzi łączność i zapisuje ją w dzienniku ADIF na karcie SD. Zegar musi być dokładny.</span></dd><dd class="shots"><img src="images/ft8.webp" width="960" height="544" loading="lazy" alt="FT8 on the IC-705: list of decoded messages with flags, signal level and buttons"></dd></div>
-<div><dt><b>M17</b> <span class="k"><span lang="en">receive and transmit</span><span lang="pl">odbiór i nadawanie</span></span></dt><dd><span lang="en">Open digital voice (Codec 2) with the radio’s own microphone and speaker. Calls are shown on the main screen, as in D-STAR.</span><span lang="pl">Otwarty głos cyfrowy (Codec 2) z mikrofonem i głośnikiem radia. Znaki widać na ekranie głównym, jak w D-STAR.</span></dd></div>
-<div><dt><b>DMR</b> <span class="k"><span lang="en">receive and transmit</span><span lang="pl">odbiór i nadawanie</span></span></dt><dd><span lang="en">Voice through an MMDVM duplex hotspot: TS1/TS2, talkgroups, private calls, favourites. Default talkgroup 91.</span><span lang="pl">Głos przez hotspot MMDVM w duplexie: TS1/TS2, grupy, wywołania prywatne, ulubione. Domyślna grupa 91.</span></dd><dd class="shots"><img src="images/dmr.webp" width="960" height="544" loading="lazy" alt="DMR on the IC-705: receiving talkgroup 91 on time slot 2"><img src="images/dmr-scope.webp" width="960" height="544" loading="lazy" alt="DMR on the main screen: caller and talkgroup above the spectrum scope"></dd></div>
-<div><dt><b>CW</b> <span class="k"><span lang="en">decoder</span><span lang="pl">dekoder</span></span></dt><dd><span lang="en">A neural network turns Morse into text on the radio’s screen. The keyer memories M1–M8 are at hand and can insert the other station’s call.</span><span lang="pl">Sieć neuronowa zamienia telegrafię na tekst na ekranie radia. Pamięci klucza M1–M8 są pod ręką i potrafią wstawić znak korespondenta.</span></dd><dd class="shots"><img src="images/cw.webp" width="960" height="544" loading="lazy" alt="CW decoder on the IC-705: decoded text with call signs in colour"></dd></div>
-</dl><p class="k note"><span lang="en">Photos of the author’s radio, straightened and cleaned up. Private details are covered.</span><span lang="pl">Zdjęcia radia autora, wyprostowane i oczyszczone. Prywatne dane są zasłonięte.</span></p></section>
-
-<section class="warn"><h2><span lang="en">Read this first</span><span lang="pl">Najpierw przeczytaj</span></h2>
-<ul>
-<li><span lang="en">Unofficial beta, only for the <b>European IC-705 with firmware 1.40</b>.</span><span lang="pl">Nieoficjalna beta, tylko do <b>europejskiego IC-705 z firmware 1.40</b>.</span></li>
-<li><span lang="en">It changes the firmware and may damage your radio. The author accepts no responsibility.</span><span lang="pl">Zmienia oprogramowanie i może uszkodzić radio. Autor nie ponosi odpowiedzialności.</span></li>
-<li><span lang="en">It can transmit. You need an amateur licence. Test into a dummy load first, at the lowest power.</span><span lang="pl">Potrafi nadawać. Potrzebna jest licencja krótkofalarska. Pierwsze próby rób na sztucznym obciążeniu, z najmniejszą mocą.</span></li>
-</ul></section>
-
-<section><h2><span lang="en">What you need</span><span lang="pl">Czego potrzebujesz</span></h2><ul><li><span lang="en">A <b>European</b> IC-705 with firmware <b>1.40</b>. Other regional versions will not work.</span><span lang="pl"><b>Europejskie</b> IC-705 z firmware <b>1.40</b>. Inne wersje nie zadziałają.</span></li><li><span lang="en">Icom’s original <b>705E140</b> file, from Icom’s website.</span><span lang="pl">Oryginalny plik Icoma <b>705E140</b> ze strony Icoma.</span></li><li><span lang="en">A microSD card, a charged battery and a power supply.</span><span lang="pl">Karta microSD, naładowana bateria i zasilacz.</span></li></ul></section>
-
-<section id="package"><h2><span lang="en">Make your package</span><span lang="pl">Zrób swoją paczkę</span></h2>
-<p><span lang="en">Choose Icom's original firmware file <b>705E140</b> (.zip or .dat, from Icom's website). The file stays on your computer; nothing is uploaded.</span><span lang="pl">Wskaż oryginalny plik Icoma <b>705E140</b> (.zip albo .dat, ze strony Icoma). Plik zostaje na Twoim komputerze, nic nie jest wysyłane.</span></p>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#top">SP8RPA <i>IC-705 Mods</i></a>
+<nav><a href="#modes"><span lang="en">Modes</span><span lang="pl">Tryby</span></a><a href="#install"><span lang="en">Installation</span><span lang="pl">Instalacja</span></a><a href="#faq"><span lang="en">Questions</span><span lang="pl">Pytania</span></a><a href="https://github.com/SP8RPA/IC-705-Mods-by-SP8RPA-">GitHub</a></nav>
+<button class="ghost" id="lang" type="button">Polski</button></div></header>
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1><span lang="en">Five new modes inside your IC-705</span><span lang="pl">Pięć nowych trybów w Twoim IC-705</span></h1>
+<p class="lead"><span lang="en">FT8, APRS, M17, DMR and a CW decoder, right in the radio. Leave the laptop at home.</span><span lang="pl">FT8, APRS, M17, DMR i dekoder CW w samym radiu. Laptop może zostać w domu.</span></p>
+<div class="ver"><b>v0.1 beta</b><span><span lang="en">European IC-705, firmware 1.40 (E1.40)</span><span lang="pl">Europejskie IC-705, firmware 1.40 (E1.40)</span></span></div>
+<section class="make" id="package"><h2><span lang="en">Make your package</span><span lang="pl">Zrób swoją paczkę</span></h2>
+<p><span lang="en">Choose Icom’s original <b>705E140</b> file (.zip or .dat, from Icom’s website). It stays on your computer; nothing is uploaded.</span><span lang="pl">Wskaż oryginalny plik Icoma <b>705E140</b> (.zip albo .dat, ze strony Icoma). Zostaje na Twoim komputerze, nic nie jest wysyłane.</span></p>
+<div class="risk"><span lang="en"><b>At your own risk.</b> Unofficial beta: changing the firmware may damage your radio. It can transmit, so you need an amateur licence. Test into a dummy load first, at the lowest power.</span><span lang="pl"><b>Na własne ryzyko.</b> Nieoficjalna beta: zmiana oprogramowania może uszkodzić radio. Potrafi nadawać, więc potrzebna jest licencja krótkofalarska. Pierwsze próby rób na sztucznym obciążeniu, z najmniejszą mocą.</span></div>
 <label class="ok"><input type="checkbox" id="ok"><span><span lang="en">I have read the warning and do this at my own risk.</span><span lang="pl">Znam ostrzeżenie i robię to na własną odpowiedzialność.</span></span></label>
 <input type="file" id="file" accept=".zip,.dat" hidden>
-<button id="pick" type="button" disabled><span lang="en">Choose the 705E140 file</span><span lang="pl">Wskaż plik 705E140</span></button>
+<div class="drop" id="drop"><button class="go" id="pick" type="button" disabled><span lang="en">Choose the 705E140 file</span><span lang="pl">Wskaż plik 705E140</span></button><small><span lang="en">or drop it here</span><span lang="pl">albo upuść go tutaj</span></small></div>
 <div id="status" role="status" aria-live="polite"></div></section>
+</div>
+<div class="view">
+<div class="screen"><img id="shot" src="images/ft8.webp" width="960" height="544" alt="FT8"></div>
+<div class="tabs" role="tablist" aria-label="Screens"><button type="button" role="tab" aria-selected="true" data-i="0"><img src="images/ft8.webp" width="960" height="544" alt="">FT8</button><button type="button" role="tab" aria-selected="false" data-i="1"><img src="images/aprs.webp" width="960" height="544" alt="">APRS</button><button type="button" role="tab" aria-selected="false" data-i="2"><img src="images/dmr.webp" width="960" height="544" alt="">DMR</button><button type="button" role="tab" aria-selected="false" data-i="3"><img src="images/dmr-scope.webp" width="960" height="544" alt=""><span lang="en">DMR + scope</span><span lang="pl">DMR + widmo</span></button><button type="button" role="tab" aria-selected="false" data-i="4"><img src="images/cw.webp" width="960" height="544" alt="">CW</button></div>
+<p id="cap"><span lang="en">Decoded stations with flags and signal level. Tap one to answer.</span><span lang="pl">Odebrane stacje z flagami i siłą sygnału. Dotknij, żeby odpowiedzieć.</span></p>
+<p class="note"><span lang="en">Photos of the author’s radio, straightened and cleaned up. Private details are covered.</span><span lang="pl">Zdjęcia radia autora, wyprostowane i oczyszczone. Prywatne dane są zasłonięte.</span></p>
+</div></div>
 
-<section><h2><span lang="en">Install on the radio</span><span lang="pl">Wgranie do radia</span></h2>
-<ol>
-<li><span lang="en">Unpack the package and copy its <b>IC-705</b> folder to the SD card. Keep the original 705E140.dat there too.</span><span lang="pl">Rozpakuj paczkę i skopiuj folder <b>IC-705</b> na kartę SD. Miej tam też oryginalny 705E140.dat.</span></li>
-<li><span lang="en">Use a charged battery and a power supply.</span><span lang="pl">Użyj naładowanej baterii i zasilacza.</span></li>
-<li><span lang="en">Install <b>STEP1.dat</b>. The radio then shows “DSP/FPGA firmware is wrong version” and has no audio. <b>This is expected, do not stop here.</b></span><span lang="pl">Wgraj <b>STEP1.dat</b>. Radio pokaże błąd „DSP/FPGA firmware is wrong version” i nie będzie dźwięku. <b>Tak ma być, nie kończ na tym etapie.</b></span></li>
-<li><span lang="en">Install <b>STEP2.dat</b>. The screen must show the DSP being updated, and the error disappears.</span><span lang="pl">Wgraj <b>STEP2.dat</b>. Na ekranie musi być widać aktualizację DSP, a błąd znika.</span></li>
-<li><span lang="en">The new modes are in <b>MODE → MORE</b>.</span><span lang="pl">Nowe tryby są w <b>MODE → MORE</b>.</span></li>
-</ol>
-<p style="margin-top:12px"><span lang="en"><b>Back to stock:</b> STEP1.dat, then the original 705E140.dat. This order has not been confirmed on a radio yet.</span><span lang="pl"><b>Powrót do fabrycznego:</b> STEP1.dat, potem oryginalny 705E140.dat. Tej kolejności nie potwierdzono jeszcze na radiu.</span></p>
-<p><span lang="en"><b>DMR:</b> enter your own DMR ID in the radio first; without it the module does not transmit. Non-commercial use only. The AMBE+2 voice codec may be patented in your country, for example in the USA.</span><span lang="pl"><b>DMR:</b> najpierw wpisz w radiu własny DMR ID; bez niego moduł nie nadaje. Tylko użytek niekomercyjny. Kodek głosu AMBE+2 może być chroniony patentem w Twoim kraju, na przykład w USA.</span></p></section>
+<section class="sec" id="modes"><div class="wrap"><h2><span lang="en">What the radio can do now</span><span lang="pl">Co radio teraz potrafi</span></h2>
+<p class="intro"><span lang="en">Icom’s own firmware stays, with its normal modes, menus and D-STAR. The new modes wait under <b>MODE → MORE</b>.</span><span lang="pl">Fabryczne oprogramowanie Icoma zostaje, razem ze zwykłymi trybami, menu i D-STAR. Nowe tryby czekają w <b>MODE → MORE</b>.</span></p>
+<dl class="modes"><div><dt>FT8<small><span lang="en">RX + TX</span><span lang="pl">RX + TX</span></small></dt><dd><span lang="en">Tap a station to answer or call CQ. The radio leads the contact and writes it to an ADIF log on the SD card. The clock must be accurate.</span><span lang="pl">Dotknij stacji, żeby odpowiedzieć, albo wołaj CQ. Radio prowadzi łączność i zapisuje ją w dzienniku ADIF na karcie SD. Zegar musi być dokładny.</span></dd></div><div><dt>APRS<small>RX + TX</small></dt><dd><span lang="en">Station list with positions and weather, chat-style messages, and a beacon from the radio’s GPS, manual or periodic.</span><span lang="pl">Lista stacji z pozycjami i pogodą, wiadomości jak na czacie oraz beacon z GPS radia, ręczny albo okresowy.</span></dd></div><div><dt>M17<small>RX + TX</small></dt><dd><span lang="en">Open digital voice (Codec 2) with the radio’s own microphone and speaker. Calls are shown on the main screen, as in D-STAR.</span><span lang="pl">Otwarty głos cyfrowy (Codec 2) z mikrofonem i głośnikiem radia. Znaki widać na ekranie głównym, jak w D-STAR.</span></dd></div><div><dt>DMR<small>RX + TX</small></dt><dd><span lang="en">Voice through an MMDVM duplex hotspot: TS1/TS2, talkgroups, private calls, favourites. Default talkgroup 91.</span><span lang="pl">Głos przez hotspot MMDVM w duplexie: TS1/TS2, grupy, wywołania prywatne, ulubione. Domyślna grupa 91.</span></dd></div><div><dt>CW<small><span lang="en">DECODER</span><span lang="pl">DEKODER</span></small></dt><dd><span lang="en">A neural network turns Morse into text on the radio’s screen. The keyer memories M1–M8 are at hand and can insert the other station’s call.</span><span lang="pl">Sieć neuronowa zamienia telegrafię na tekst na ekranie radia. Pamięci klucza M1–M8 są pod ręką i potrafią wstawić znak korespondenta.</span></dd></div></dl></div></section>
 
-<section><h2><span lang="en">Questions</span><span lang="pl">Pytania</span></h2><details><summary><span lang="en">Why must I supply Icom’s file?</span><span lang="pl">Dlaczego muszę podać plik Icoma?</span></summary><p><span lang="en">It is Icom’s software and we may not share it. This page adds our changes to your own copy, in your browser.</span><span lang="pl">To oprogramowanie Icoma i nie wolno nam go rozdawać. Strona dokłada nasze zmiany do Twojego pliku, w Twojej przeglądarce.</span></p></details>
-<details><summary><span lang="en">Do the stock functions still work?</span><span lang="pl">Czy fabryczne funkcje dalej działają?</span></summary><p><span lang="en">They are meant to work as before. Please report anything that does not.</span><span lang="pl">Mają działać jak dotąd. Jeśli coś nie działa, zgłoś to.</span></p></details>
-<details><summary><span lang="en">Why two update files?</span><span lang="pl">Dlaczego dwa pliki aktualizacji?</span></summary><p><span lang="en">The radio replaces its audio program only when the version number changes. STEP1 changes the number, STEP2 installs the right program.</span><span lang="pl">Radio wymienia program dźwięku tylko przy zmianie numeru wersji. STEP1 zmienia numer, a STEP2 wgrywa właściwy program.</span></p></details>
-<details><summary><span lang="en">DMR does not transmit. Why?</span><span lang="pl">DMR nie nadaje. Dlaczego?</span></summary><p><span lang="en">Enter your own DMR ID in the DMR menu. <code>NO HOTSPOT</code> means the hotspot did not answer: check frequency, colour code and duplex mode.</span><span lang="pl">Wpisz własny DMR ID w menu DMR. <code>NO HOTSPOT</code> znaczy, że hotspot nie odpowiedział: sprawdź częstotliwość, color code i tryb duplex.</span></p></details>
-<details><summary><span lang="en">Can two new modes run at once?</span><span lang="pl">Czy dwa nowe tryby mogą działać naraz?</span></summary><p><span lang="en">No. One module is loaded from the card at a time.</span><span lang="pl">Nie. Z karty wczytany jest zawsze jeden moduł.</span></p></details>
-</section>
+<section class="sec" id="install"><div class="wrap"><h2><span lang="en">Installation</span><span lang="pl">Instalacja</span></h2>
+<p class="intro"><span lang="en">Two update files, always in this order. Updates are under <b>SET → SD Card → Firmware Update</b>.</span><span lang="pl">Dwa pliki aktualizacji, zawsze w tej kolejności. Aktualizacja jest w <b>SET → SD Card → Firmware Update</b>.</span></p>
+<div class="two"><ol class="steps"><li><h3><span lang="en">Prepare the card</span><span lang="pl">Przygotuj kartę</span></h3><p><span lang="en">Unpack the package and copy its <b>IC-705</b> folder to the SD card. Put the original 705E140.dat there too. Use a charged battery and a power supply.</span><span lang="pl">Rozpakuj paczkę i skopiuj folder <b>IC-705</b> na kartę SD. Wgraj tam też oryginalny 705E140.dat. Użyj naładowanej baterii i zasilacza.</span></p></li><li><h3><span lang="en">Install STEP1.dat</span><span lang="pl">Wgraj STEP1.dat</span></h3><p><span lang="en">The radio then shows “DSP/FPGA firmware is wrong version” and has no audio. <b>This is expected. Do not stop here.</b></span><span lang="pl">Radio pokaże błąd „DSP/FPGA firmware is wrong version” i nie będzie dźwięku. <b>Tak ma być. Nie kończ na tym etapie.</b></span></p></li><li><h3><span lang="en">Install STEP2.dat</span><span lang="pl">Wgraj STEP2.dat</span></h3><p><span lang="en">The screen must show the DSP being updated. The error disappears and the audio is back.</span><span lang="pl">Na ekranie musi być widać aktualizację DSP. Błąd znika i wraca dźwięk.</span></p></li><li><h3><span lang="en">Pick a mode</span><span lang="pl">Wybierz tryb</span></h3><p><span lang="en">Open <b>MODE → MORE</b> and choose one of the new modes.</span><span lang="pl">Otwórz <b>MODE → MORE</b> i wybierz jeden z nowych trybów.</span></p></li></ol>
+<aside class="side"><h3><span lang="en">What you need</span><span lang="pl">Czego potrzebujesz</span></h3><ul><li><span lang="en">a European IC-705 with firmware 1.40</span><span lang="pl">europejskiego IC-705 z firmware 1.40</span></li><li><span lang="en">Icom’s original 705E140 file</span><span lang="pl">oryginalnego pliku Icoma 705E140</span></li><li><span lang="en">a microSD card, a charged battery and a power supply</span><span lang="pl">karty microSD, naładowanej baterii i zasilacza</span></li></ul>
+<h3><span lang="en">On the SD card</span><span lang="pl">Na karcie SD</span></h3>
+<pre>IC-705/
+  STEP1.dat
+  STEP2.dat
+  705E140.dat
+  Apps/
+    FT8.BIN   APRS.BIN
+    M17.BIN   DMR.BIN
+    CW.BIN    CWNET.BIN</pre></aside></div></div></section>
 
-<section><h2><span lang="en">Support</span><span lang="pl">Wsparcie</span></h2>
-<p><a class="btn" href="https://ko-fi.com/sp8rpa">☕ Ko-fi</a></p>
-<p><a href="https://github.com/SP8RPA/IC-705-Mods-by-SP8RPA-">GitHub</a> · <a href="https://github.com/SP8RPA/IC-705-Mods-by-SP8RPA-/issues"><span lang="en">Report a problem</span><span lang="pl">Zgłoś problem</span></a></p></section>
-<footer><span lang="en">Modified firmware by SP8RPA. This page contains no Icom firmware. Not affiliated with Icom Inc.</span><span lang="pl">Modified firmware by SP8RPA. Strona nie zawiera oprogramowania Icoma i nie jest związana z firmą Icom.</span></footer>
+<section class="sec" id="faq"><div class="wrap"><h2><span lang="en">Questions</span><span lang="pl">Pytania</span></h2>
+<details><summary><span lang="en">Why must I supply Icom’s file?</span><span lang="pl">Dlaczego muszę podać plik Icoma?</span></summary><p><span lang="en">It is Icom’s software and we may not share it. This page adds our changes to your own copy, in your browser.</span><span lang="pl">To oprogramowanie Icoma i nie wolno nam go rozdawać. Strona dokłada nasze zmiany do Twojego pliku, w Twojej przeglądarce.</span></p></details><details><summary><span lang="en">Do I really need both update files?</span><span lang="pl">Czy naprawdę potrzebne są oba pliki?</span></summary><p><span lang="en">Yes, and in order: STEP1, then STEP2. After STEP1 alone the radio has no audio.</span><span lang="pl">Tak, i po kolei: STEP1, potem STEP2. Po samym STEP1 radio nie ma dźwięku.</span></p></details><details><summary><span lang="en">How do I go back to stock?</span><span lang="pl">Jak wrócić do fabrycznego?</span></summary><p><span lang="en">Install STEP1.dat, then the original 705E140.dat. The original file alone is not enough. This order has not been confirmed on a radio yet.</span><span lang="pl">Wgraj STEP1.dat, a potem oryginalny 705E140.dat. Sam oryginalny plik nie wystarczy. Tej kolejności nie potwierdzono jeszcze na radiu.</span></p></details><details><summary><span lang="en">Will it work on a USA or Japanese IC-705?</span><span lang="pl">Czy zadziała na wersji z USA albo Japonii?</span></summary><p><span lang="en">No. Only the European version with firmware 1.40 (E1.40).</span><span lang="pl">Nie. Tylko na europejskiej z firmware 1.40 (E1.40).</span></p></details><details><summary><span lang="en">Do the stock functions still work?</span><span lang="pl">Czy fabryczne funkcje dalej działają?</span></summary><p><span lang="en">They are meant to work as before. Please report anything that does not.</span><span lang="pl">Mają działać jak dotąd. Jeśli coś nie działa, zgłoś to.</span></p></details><details><summary><span lang="en">DMR does not transmit. Why?</span><span lang="pl">DMR nie nadaje. Dlaczego?</span></summary><p><span lang="en">Enter your own DMR ID in the DMR menu. <code>NO HOTSPOT</code> means the hotspot did not answer: check frequency, colour code and duplex mode.</span><span lang="pl">Wpisz własny DMR ID w menu DMR. <code>NO HOTSPOT</code> znaczy, że hotspot nie odpowiedział: sprawdź częstotliwość, color code i tryb duplex.</span></p></details><details><summary><span lang="en">Can two new modes run at once?</span><span lang="pl">Czy dwa nowe tryby mogą działać naraz?</span></summary><p><span lang="en">No. One module is loaded from the card at a time.</span><span lang="pl">Nie. Z karty wczytany jest zawsze jeden moduł.</span></p></details><details><summary><span lang="en">May I use DMR commercially?</span><span lang="pl">Czy mogę używać DMR komercyjnie?</span></summary><p><span lang="en">No, non-commercial use only. The AMBE+2 voice codec may also be patented in your country, for example in the USA.</span><span lang="pl">Nie, tylko niekomercyjnie. Kodek głosu AMBE+2 może też być chroniony patentem w Twoim kraju, na przykład w USA.</span></p></details>
+</div></section>
+
+<section class="sec"><div class="wrap"><h2><span lang="en">Enjoying it?</span><span lang="pl">Podoba się?</span></h2>
+<p class="intro"><span lang="en">The project is free and made after hours. A coffee helps, and so does a good problem report with a photo of the screen.</span><span lang="pl">Projekt jest darmowy i powstaje po godzinach. Pomaga kawa, a tak samo dobre zgłoszenie problemu ze zdjęciem ekranu.</span></p>
+<div class="support"><a class="btn go" href="https://ko-fi.com/sp8rpa">☕ Ko-fi</a><a class="btn ghost" href="https://github.com/SP8RPA/IC-705-Mods-by-SP8RPA-/issues"><span lang="en">Report a problem</span><span lang="pl">Zgłoś problem</span></a></div></div></section>
 </main>
+<footer><div class="wrap"><span lang="en">Modified firmware by SP8RPA. This page contains no Icom firmware. Not affiliated with Icom Inc.</span><span lang="pl">Modified firmware by SP8RPA. Strona nie zawiera oprogramowania Icoma i nie jest związana z firmą Icom.</span></div></footer>
+<template id="c0"><span lang="en">Decoded stations with flags and signal level. Tap one to answer.</span><span lang="pl">Odebrane stacje z flagami i siłą sygnału. Dotknij, żeby odpowiedzieć.</span></template><template id="c1"><span lang="en">Direction, distance and message of a received station.</span><span lang="pl">Kierunek, odległość i komunikat odebranej stacji.</span></template><template id="c2"><span lang="en">Who is calling, on which talkgroup and time slot.</span><span lang="pl">Kto woła, na jakiej grupie i w której szczelinie.</span></template><template id="c3"><span lang="en">The caller is shown on the main screen, above the scope.</span><span lang="pl">Rozmówca jest widoczny na ekranie głównym, nad widmem.</span></template><template id="c4"><span lang="en">Morse turned into text, with call signs in colour.</span><span lang="pl">Telegrafia zamieniona na tekst, znaki stacji w kolorze.</span></template>
 <script>
 (function(){
 'use strict';
@@ -105,8 +115,9 @@ async function get(p){
   var r=await fetch(p);if(!r.ok)throw new Error(p+': '+r.status);return new Uint8Array(await r.arrayBuffer())
 }
 function end(){busy=false;sync()}
-$('file').onchange=async function(){
-  var f=this.files[0];if(!f)return;busy=true;sync();say('Reading the file…','Czytam plik…');
+$('file').onchange=function(){run(this.files[0])};
+async function run(f){
+  if(!f)return;busy=true;sync();say('Reading the file…','Czytam plik…');
   try{
     var js=function(b){return JSON.parse(new TextDecoder().decode(b))},files=[],i;
     for(i=0;i<FILES.length;i++)files.push(['IC-705/'+FILES[i],await get(FILES[i])]);
@@ -123,7 +134,15 @@ $('file').onchange=async function(){
       w.terminate();URL.revokeObjectURL(u);end()};
     w.postMessage(data);
   }catch(e){say('Could not load the page files: '+e.message,'Nie udało się wczytać plików strony: '+e.message,1);end()}
-};
+}
+
+var D=$('drop');
+['dragover','dragenter'].forEach(function(n){D.addEventListener(n,function(e){e.preventDefault();if(!$('pick').disabled)D.classList.add('over')})});
+['dragleave','drop'].forEach(function(n){D.addEventListener(n,function(e){e.preventDefault();D.classList.remove('over')})});
+D.addEventListener('drop',function(e){if(busy)return;if(!$('ok').checked)return say('First tick the box above.','Najpierw zaznacz zgodę powyżej.',1);run(e.dataTransfer.files[0])});
+var S=[['ft8','FT8'],['aprs','APRS'],['dmr','DMR'],['dmr-scope','DMR scope'],['cw','CW']],T=[].slice.call(document.querySelectorAll('.tabs button'));
+function pic(i,focus){$('shot').src=(window.PICS||{})[S[i][0]]||'images/'+S[i][0]+'.webp';$('shot').alt=S[i][1];$('cap').innerHTML=$('c'+i).innerHTML;T.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});if(focus)T[i].focus()}
+T.forEach(function(t,i){t.onclick=function(){pic(i)};t.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pic((i+d+T.length)%T.length,1)}}});pic(0);
 })();
 </script>
 </body></html>
