@@ -5,7 +5,7 @@
   'use strict';
   const STOCK = '132383f8388641d02d0fadaccf9878d01a1960fa77a028328f0eb33dcfbc147b';
   const STEP1 = '0b9e5d25fe9aeeaf9242d49f676cb689ce4eb79b843ae417b509ecf9a108b49b';
-  const STEP2 = 'e6997ff3e3774f45ef924328440e7b8a68bbdd9799d3b5e4a10fc4188713a695';
+  const STEP2 = 'db1da036c2632cff415cb1f60d1c047246df97de052f020741516110182e6ab1';
   const START = 0x64, STORED = 0x9C0000, BOOT = 0x10000, SUB = 0x262000, KEY = 0x19, DSP = 2097152;
 
   const u32 = (b, o) => (b[o] | b[o + 1] << 8 | b[o + 2] << 16 | b[o + 3] << 24) >>> 0;
