@@ -16,9 +16,9 @@ You choose them on the radio, next to the stock modes. No computer, no phone and
 [🇬🇧 English](#english) · [🇵🇱 Po polsku](#po-polsku) · [Installation / Instalacja](INSTALL.md) · [☕ Ko-fi](https://ko-fi.com/sp8rpa)
 
 <p align="center">
-<img src="images/screen-ft8.webp" width="48%" alt="FT8 on the IC-705"> <img src="images/screen-aprs.webp" width="48%" alt="APRS on the IC-705"><br>
-<img src="images/screen-dmr.webp" width="48%" alt="DMR on the IC-705"> <img src="images/screen-cw.webp" width="48%" alt="CW decoder on the IC-705"><br>
-<img src="images/screen-dmr-scope.webp" width="70%" alt="DMR caller shown on the IC-705 main screen">
+<img src="images/lcd-ft8.webp" width="48%" alt="FT8 on the IC-705"> <img src="images/lcd-aprs.webp" width="48%" alt="APRS on the IC-705"><br>
+<img src="images/lcd-dmr.webp" width="48%" alt="DMR on the IC-705"> <img src="images/lcd-cw.webp" width="48%" alt="CW decoder on the IC-705"><br>
+<img src="images/lcd-dmr-scope.webp" width="70%" alt="DMR caller shown on the IC-705 main screen">
 </p>
 <p align="center"><sub>Screens redrawn from the author’s radio. Some data are examples. / Ekrany narysowane na wzór radia autora. Część danych jest przykładowa.</sub></p>
 
