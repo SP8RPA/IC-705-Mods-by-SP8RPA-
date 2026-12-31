@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IC-705 Mods by SP8RPA</title>
 <meta name="description" content="FT8, APRS, M17, DMR and a CW decoder built into the Icom IC-705. No computer needed. Modified firmware by SP8RPA (E1.40, beta).">
-<meta property="og:title" content="IC-705 Mods by SP8RPA"><meta property="og:description" content="FT8, APRS, M17, DMR and a CW decoder built into the Icom IC-705. No computer needed."><meta property="og:image" content="https://sp8rpa.github.io/IC-705-Mods-by-SP8RPA-/images/ft8.webp">
+<meta property="og:title" content="IC-705 Mods by SP8RPA"><meta property="og:description" content="FT8, APRS, M17, DMR and a CW decoder built into the Icom IC-705. No computer needed."><meta property="og:image" content="https://sp8rpa.github.io/IC-705-Mods-by-SP8RPA-/images/screen-ft8.webp">
 <link rel="icon" type="image/svg+xml" href="images/logo.svg"><meta name="theme-color" content="#000000">
 <style>
 :root{--bg:#000;--panel:#0a1118;--panel2:#0f1c28;--ink:#f3f8fc;--dim:#9db1c1;--line:#1b2c3a;--fox:#ff5a14;--blue:#45bdff;--warn:#ff7a3d}
@@ -62,8 +62,8 @@ details{border-top:1px solid var(--line);padding:15px 0}details:last-of-type{bor
 <div id="status" role="status" aria-live="polite"></div></section>
 </div>
 <div class="view">
-<div class="screen"><img id="shot" src="images/ft8.webp" width="960" height="544" alt="FT8"></div>
-<div class="tabs" role="tablist" aria-label="Screens"><button type="button" role="tab" aria-selected="true" data-i="0"><img src="images/ft8.webp" width="960" height="544" alt="">FT8</button><button type="button" role="tab" aria-selected="false" data-i="1"><img src="images/aprs.webp" width="960" height="544" alt="">APRS</button><button type="button" role="tab" aria-selected="false" data-i="2"><img src="images/dmr.webp" width="960" height="544" alt="">DMR</button><button type="button" role="tab" aria-selected="false" data-i="3"><img src="images/dmr-scope.webp" width="960" height="544" alt=""><span lang="en">DMR + scope</span><span lang="pl">DMR + widmo</span></button><button type="button" role="tab" aria-selected="false" data-i="4"><img src="images/cw.webp" width="960" height="544" alt="">CW</button></div>
+<div class="screen"><img id="shot" src="images/screen-ft8.webp" width="960" height="544" alt="FT8"></div>
+<div class="tabs" role="tablist" aria-label="Screens"><button type="button" role="tab" aria-selected="true" data-i="0"><img src="images/screen-ft8.webp" width="960" height="544" alt="">FT8</button><button type="button" role="tab" aria-selected="false" data-i="1"><img src="images/screen-aprs.webp" width="960" height="544" alt="">APRS</button><button type="button" role="tab" aria-selected="false" data-i="2"><img src="images/screen-dmr.webp" width="960" height="544" alt="">DMR</button><button type="button" role="tab" aria-selected="false" data-i="3"><img src="images/screen-dmr-scope.webp" width="960" height="544" alt=""><span lang="en">DMR + scope</span><span lang="pl">DMR + widmo</span></button><button type="button" role="tab" aria-selected="false" data-i="4"><img src="images/screen-cw.webp" width="960" height="544" alt="">CW</button></div>
 <p id="cap"><span lang="en">Decoded stations with flags and signal level. Tap one to answer.</span><span lang="pl">Odebrane stacje z flagami i siłą sygnału. Dotknij, żeby odpowiedzieć.</span></p>
 <p class="note"><span lang="en">Screens redrawn from the author’s radio. Some data are examples.</span><span lang="pl">Ekrany narysowane na wzór radia autora. Część danych jest przykładowa.</span></p>
 </div></div>
@@ -141,7 +141,7 @@ var D=$('drop');
 ['dragleave','drop'].forEach(function(n){D.addEventListener(n,function(e){e.preventDefault();D.classList.remove('over')})});
 D.addEventListener('drop',function(e){if(busy)return;if(!$('ok').checked)return say('First tick the box above.','Najpierw zaznacz zgodę powyżej.',1);run(e.dataTransfer.files[0])});
 var S=[['ft8','FT8'],['aprs','APRS'],['dmr','DMR'],['dmr-scope','DMR scope'],['cw','CW']],T=[].slice.call(document.querySelectorAll('.tabs button'));
-function pic(i,focus){$('shot').src=(window.PICS||{})[S[i][0]]||'images/'+S[i][0]+'.webp';$('shot').alt=S[i][1];$('cap').innerHTML=$('c'+i).innerHTML;T.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});if(focus)T[i].focus()}
+function pic(i,focus){$('shot').src=(window.PICS||{})[S[i][0]]||'images/screen-'+S[i][0]+'.webp';$('shot').alt=S[i][1];$('cap').innerHTML=$('c'+i).innerHTML;T.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});if(focus)T[i].focus()}
 T.forEach(function(t,i){t.onclick=function(){pic(i)};t.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pic((i+d+T.length)%T.length,1)}}});pic(0);
 })();
 </script>
