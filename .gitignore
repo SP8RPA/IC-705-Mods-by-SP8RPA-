@@ -1,0 +1,8 @@
+out/
+__pycache__/
+*.dat
+*.DAT
+*.zip
+main.bin
+*.o
+*.elf

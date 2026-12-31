@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC-705 Mods by SP8RPA</title>
+<meta name="description" content="APRS, FT8, M17, DMR and CW decoder on the Icom IC-705 itself. Modified firmware by SP8RPA.">
+<style>
+:root{--bg:#f4f5f3;--card:#fff;--ink:#1b2321;--dim:#5a6663;--line:#d6dcd8;--acc:#0b6b5b;--warn:#8a3b00;--warnbg:#fff1e2}
+@media(prefers-color-scheme:dark){:root{--bg:#121716;--card:#1b2220;--ink:#e6ecea;--dim:#9daba7;--line:#303a37;--acc:#4fc3ab;--warn:#ffb77d;--warnbg:#33220f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:start;gap:16px}
+h1{font-size:30px;line-height:1.15;margin:0}h2{font-size:20px;margin:0 0 8px}p{margin:0 0 10px}
+.sub{color:var(--dim);margin-top:6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:16px}
+.warn{background:var(--warnbg);border-color:var(--warn)}.warn h2{color:var(--warn)}
+ol,ul{margin:0;padding-left:22px}li{margin:5px 0}
+button,.btn{font:600 17px system-ui,sans-serif;border-radius:9px;border:1px solid var(--acc);padding:11px 18px;cursor:pointer;background:var(--acc);color:var(--card);text-decoration:none;display:inline-block}
+button.lang{background:none;color:var(--acc);padding:6px 12px;font-size:15px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.ok{display:flex;gap:10px;align-items:start;margin:4px 0 14px}label.ok input{width:20px;height:20px;margin-top:3px;flex:none}
+#status{margin-top:14px;font-weight:600;min-height:1.5em}#status.bad{color:var(--warn)}
+a{color:var(--acc)}footer{margin-top:22px;color:var(--dim);font-size:15px}
+[lang=pl]:not(html){display:none}html[lang=pl] [lang=pl]{display:revert}html[lang=pl] [lang=en]{display:none}
+</style>
+</head>
+<body><main>
+<header><div><h1>IC-705 Mods by SP8RPA</h1>
+<p class="sub"><span lang="en">APRS, FT8, M17, DMR and CW decoding directly on the radio.</span><span lang="pl">APRS, FT8, M17, DMR i dekoder CW bezpośrednio w radiu.</span></p></div>
+<button class="lang" id="lang" type="button">Polski</button></header>
+
+<section class="warn"><h2><span lang="en">Read this first</span><span lang="pl">Najpierw przeczytaj</span></h2>
+<ul>
+<li><span lang="en">Unofficial beta, only for the <b>European IC-705 with firmware 1.40</b>.</span><span lang="pl">Nieoficjalna beta, tylko do <b>europejskiego IC-705 z firmware 1.40</b>.</span></li>
+<li><span lang="en">It changes the firmware and may damage your radio. The author accepts no responsibility.</span><span lang="pl">Zmienia oprogramowanie i może uszkodzić radio. Autor nie ponosi odpowiedzialności.</span></li>
+<li><span lang="en">It can transmit. You need an amateur licence. Test into a dummy load first, at the lowest power.</span><span lang="pl">Potrafi nadawać. Potrzebna jest licencja krótkofalarska. Pierwsze próby rób na sztucznym obciążeniu, z najmniejszą mocą.</span></li>
+</ul></section>
+
+<section><h2><span lang="en">Make your package</span><span lang="pl">Zrób swoją paczkę</span></h2>
+<p><span lang="en">Choose Icom's original firmware file <b>705E140</b> (.zip or .dat, from Icom's website). The file stays on your computer; nothing is uploaded.</span><span lang="pl">Wskaż oryginalny plik Icoma <b>705E140</b> (.zip albo .dat, ze strony Icoma). Plik zostaje na Twoim komputerze, nic nie jest wysyłane.</span></p>
+<label class="ok"><input type="checkbox" id="ok"><span><span lang="en">I have read the warning and do this at my own risk.</span><span lang="pl">Znam ostrzeżenie i robię to na własną odpowiedzialność.</span></span></label>
+<input type="file" id="file" accept=".zip,.dat" hidden>
+<button id="pick" type="button" disabled><span lang="en">Choose the 705E140 file</span><span lang="pl">Wskaż plik 705E140</span></button>
+<div id="status" role="status" aria-live="polite"></div></section>
+
+<section><h2><span lang="en">Install on the radio</span><span lang="pl">Wgranie do radia</span></h2>
+<ol>
+<li><span lang="en">Unpack the package and copy its <b>IC-705</b> folder to the SD card. Keep the original 705E140.dat there too.</span><span lang="pl">Rozpakuj paczkę i skopiuj folder <b>IC-705</b> na kartę SD. Miej tam też oryginalny 705E140.dat.</span></li>
+<li><span lang="en">Use a charged battery and a power supply.</span><span lang="pl">Użyj naładowanej baterii i zasilacza.</span></li>
+<li><span lang="en">Install <b>STEP1.dat</b>. The radio then shows “DSP/FPGA firmware is wrong version” and has no audio. <b>This is expected, do not stop here.</b></span><span lang="pl">Wgraj <b>STEP1.dat</b>. Radio pokaże błąd „DSP/FPGA firmware is wrong version” i nie będzie dźwięku. <b>Tak ma być, nie kończ na tym etapie.</b></span></li>
+<li><span lang="en">Install <b>STEP2.dat</b>. The screen must show the DSP being updated, and the error disappears.</span><span lang="pl">Wgraj <b>STEP2.dat</b>. Na ekranie musi być widać aktualizację DSP, a błąd znika.</span></li>
+<li><span lang="en">The new modes are in <b>MODE → MORE</b>.</span><span lang="pl">Nowe tryby są w <b>MODE → MORE</b>.</span></li>
+</ol>
+<p style="margin-top:12px"><span lang="en"><b>Back to stock:</b> STEP1.dat, then the original 705E140.dat. This order has not been confirmed on a radio yet.</span><span lang="pl"><b>Powrót do fabrycznego:</b> STEP1.dat, potem oryginalny 705E140.dat. Tej kolejności nie potwierdzono jeszcze na radiu.</span></p>
+<p><span lang="en"><b>DMR:</b> enter your own DMR ID in the radio first; without it the module does not transmit. Non-commercial use only. The AMBE+2 voice codec may be patented in your country, for example in the USA.</span><span lang="pl"><b>DMR:</b> najpierw wpisz w radiu własny DMR ID; bez niego moduł nie nadaje. Tylko użytek niekomercyjny. Kodek głosu AMBE+2 może być chroniony patentem w Twoim kraju, na przykład w USA.</span></p></section>
+
+<section><h2><span lang="en">Support</span><span lang="pl">Wsparcie</span></h2>
+<p><a class="btn" href="https://ko-fi.com/sp8rpa">☕ Ko-fi</a></p>
+<p><a href="https://github.com/SP8RPA/IC-705-Mods-by-SP8RPA-">GitHub</a> · <a href="https://github.com/SP8RPA/IC-705-Mods-by-SP8RPA-/issues"><span lang="en">Report a problem</span><span lang="pl">Zgłoś problem</span></a></p></section>
+<footer><span lang="en">Modified firmware by SP8RPA. This page contains no Icom firmware. Not affiliated with Icom Inc.</span><span lang="pl">Modified firmware by SP8RPA. Strona nie zawiera oprogramowania Icoma i nie jest związana z firmą Icom.</span></footer>
+</main>
+<script>
+(function(){
+'use strict';
+var FILES=['Apps/APRS.BIN','Apps/FT8.BIN','Apps/M17.BIN','Apps/DMR.BIN','Apps/CW.BIN','Apps/CWNET.BIN'];
+var DOCS=['INSTALL.md','LICENSE.md','NOTICE.md','licenses/BSD-3-Clause-kissfft.txt','licenses/GPL-2.0-libm17.txt','licenses/GPL-3.0.txt','licenses/LGPL-2.1-codec2.txt','licenses/MIT-deepcw.txt','licenses/MIT-ft8_lib.txt','licenses/MIT-sq6emm.txt','licenses/dmr-vocoder.txt'];
+var $=function(i){return document.getElementById(i)},root=document.documentElement,msg=null,busy=false;
+function setLang(l){root.lang=l;$('lang').textContent=l==='pl'?'English':'Polski';show()}
+function show(){if(msg){$('status').textContent=msg[root.lang==='pl'?1:0];$('status').className=msg[2]?'bad':''}}
+function say(en,pl,bad){msg=[en,pl,bad];show()}
+function sync(){$('pick').disabled=busy||!$('ok').checked}
+setLang(/^pl/i.test(navigator.language||'')?'pl':'en');
+$('lang').onclick=function(){setLang(root.lang==='pl'?'en':'pl')};
+$('ok').onchange=sync;sync();
+$('pick').onclick=function(){$('file').value='';$('file').click()};
+async function get(p){
+  if(window.EMBED)return Uint8Array.from(atob(window.EMBED[p]),function(c){return c.charCodeAt(0)});
+  var r=await fetch(p);if(!r.ok)throw new Error(p+': '+r.status);return new Uint8Array(await r.arrayBuffer())
+}
+function end(){busy=false;sync()}
+$('file').onchange=async function(){
+  var f=this.files[0];if(!f)return;busy=true;sync();say('Reading the file…','Czytam plik…');
+  try{
+    var js=function(b){return JSON.parse(new TextDecoder().decode(b))},files=[],i;
+    for(i=0;i<FILES.length;i++)files.push(['IC-705/'+FILES[i],await get(FILES[i])]);
+    for(i=0;i<DOCS.length;i++)files.push([DOCS[i].replace(/\.md$/,'.txt'),await get(DOCS[i])]);
+    var data={input:new Uint8Array(await f.arrayBuffer()),step1Patch:js(await get('firmware/step1-patch.json')),mainPatch:js(await get('firmware/main-patch.json')),dspPatch:js(await get('firmware/dsp-patch.json')),files:files};
+    var u=URL.createObjectURL(new Blob([await get('patcher.js')],{type:'text/javascript'})),w=new Worker(u);
+    w.onerror=function(){say('Something went wrong. Try a current Chrome, Edge or Firefox.','Coś poszło nie tak. Spróbuj w aktualnym Chrome, Edge albo Firefoksie.',1);w.terminate();end()};
+    w.onmessage=function(e){
+      var d=e.data;
+      if(d.log)return say(d.log[0]+'…',d.log[1]+'…');
+      if(d.error)say(d.error[0],d.error[1],1);
+      else{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d.zip],{type:'application/zip'}));a.download='IC-705-Mods-package.zip';document.body.appendChild(a);a.click();a.remove();
+        say('Done. Both files checked. Your package is in Downloads.','Gotowe. Oba pliki sprawdzone. Paczka jest w Pobranych.')}
+      w.terminate();URL.revokeObjectURL(u);end()};
+    w.postMessage(data);
+  }catch(e){say('Could not load the page files: '+e.message,'Nie udało się wczytać plików strony: '+e.message,1);end()}
+};
+})();
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+Codec 2 (David Rowe i wspoltworcy), licencja LGPL-2.1 (plik COPYING).
+Zrodlo: https://github.com/drowe67/codec2, commit 310777b1c6f1af0bc7c72f5b32f80f6fd9136962
+(2026-03-17), sklonowane 2026-12-09.
+Skopiowane BEZ ZMIAN tylko pliki potrzebne trybowi 3200 (src/), teksty ksiazek kodowych
+(codebook/), wygenerowane z nich pliki C (codebook_gen/, programem src/generate_codebook.c
+dokladnie tak jak w CMakeLists.txt Codec 2) i inc/codec2/version.h (z cmake/version.h.in,
+wpisana wersja 1.2.0 -- jedyny plik dopisany przez nas).
+Uzycie: dekoder glosu M17 w module radia (m17/c/m17_c2glue.c).
+W tym repozytorium obowiazuja warunki LGPL-2.1.
